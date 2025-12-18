@@ -3,11 +3,10 @@ using UnityEngine;
 public class AlarmDetector : MonoBehaviour
 {
     [SerializeField] private AlarmSoundController _soundController;
-    private const string _playerTag = "Player";
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(_playerTag))
+        if (other.TryGetComponent<PlayerMovement>(out _))
         {
             _soundController.StartAlarm();
         }
@@ -15,7 +14,7 @@ public class AlarmDetector : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag(_playerTag))
+        if (other.TryGetComponent<PlayerMovement>(out _))
         {
             _soundController.StopAlarm();
         }
